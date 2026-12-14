@@ -278,7 +278,7 @@ def main() -> None:
 
 <nav class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="{PORTFOLIO_URL}"><span class="brand-dot"></span>Kent_XU · Portfolio</a>
+    <a class="brand" href="{PORTFOLIO_URL}"><span class="brand-dot"></span>Zhikang Xu · Portfolio</a>
     <div class="nav-links">
       <a class="nav-pill" href="{PORTFOLIO_URL}">Web3 &amp; RWA Hub</a>
       <a class="nav-pill current" href="#">Due Diligence Agent</a>
