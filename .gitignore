@@ -1,0 +1,6 @@
+__pycache__/
+.gradio/
+reports/
+*.pyc
+.DS_Store
+.env

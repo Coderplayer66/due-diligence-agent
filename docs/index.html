@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Due Diligence Agent — Multi-Agent Company Research</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --text:#1a202c; --muted:#4a5568; --accent:#3730a3; --accent2:#1d4ed8; --border:#e2e8f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  header { background:linear-gradient(135deg,#1e1b4b,#1d4ed8); color:#fff; padding:2.6rem 1.5rem 2.2rem; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1rem; }
+  h1 { margin:0 0 .4rem; font-size:2rem; }
+  .sub { opacity:.92; max-width:820px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem; }
+  .btn { background:rgba(255,255,255,.16); color:#fff; text-decoration:none; padding:.5rem .95rem; border-radius:6px; font-weight:600; font-size:.9rem; }
+  .btn:hover { background:rgba(255,255,255,.3); }
+  main { padding:2rem 0 4rem; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; margin-bottom:1.5rem; }
+  h2 { margin-top:0; color:var(--accent); border-bottom:2px solid var(--border); padding-bottom:.45rem; font-size:1.3rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.9rem; }
+  .card { background:#f1f5f9; border-left:4px solid var(--accent2); border-radius:8px; padding:.85rem 1rem; }
+  .card h4 { margin:.25rem 0 .3rem; }
+  .card p { margin:0; color:var(--muted); font-size:.88rem; }
+  .tag { font-family:ui-monospace,Menlo,monospace; font-size:.75rem; color:var(--accent2); }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0; font-weight:600; }
+  .flow span.step { background:#eef2ff; border:1px solid #c7d2fe; padding:.45rem .8rem; border-radius:6px; }
+  .flow span.arrow { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { border:1px solid var(--border); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+  table.eng th { background:#eef2ff; width:190px; }
+  .pill { display:inline-block; background:#eef2ff; color:var(--accent); border-radius:999px; padding:.25rem .7rem; margin:.2rem; font-size:.84rem; font-weight:600; }
+  code { background:#f1f5f9; padding:.08rem .3rem; border-radius:4px; font-size:.85em; }
+  pre { background:#0f172a; color:#e2e8f0; padding:.9rem; border-radius:6px; overflow-x:auto; font-size:.82rem; }
+  pre code { background:none; color:inherit; }
+  .note { background:#fffbeb; border-left:4px solid #d97706; padding:.75rem 1rem; border-radius:6px; font-size:.9rem; color:#78350f; }
+  details { border:1px solid var(--border); border-radius:8px; padding:.6rem 1rem; background:#fafafa; }
+  summary { cursor:pointer; font-weight:700; color:var(--accent); }
+  .report { max-height:none; }
+  .report h1 { font-size:1.5rem; } .report h2 { font-size:1.2rem; color:var(--accent2); }
+  .report table { margin:.6rem 0; }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding-bottom:2rem; }
+  footer a { color:var(--accent2); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1> Due Diligence Agent</h1>
+  <div class="sub">A multi-agent company due-diligence app: enter a company name, and an orchestrator runs 5 parallel research subagents, fans out to 3 direct competitors, and synthesizes a cited, confidence-rated bilingual (ZH/EN) report with PDF export.</div>
+  <div class="btn-row">
+    <a class="btn" href="https://github.com/Coderplayer66/due-diligence-agent" target="_blank">GitHub Source</a>
+    <a class="btn" href="https://huggingface.co/spaces/KentXU8/Due_diligence_agent" target="_blank">Hugging Face Space</a>
+    <a class="btn" href="#example">Example Report (Figma, Inc.)</a>
+    <a class="btn" href="https://coderplayer66.github.io/hk-web3-portfolio/" target="_blank">Main Portfolio</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section>
+    <h2>1. Workflow</h2>
+    <div class="flow">
+      <span class="step">Company name</span><span class="arrow">→</span>
+      <span class="step">Phase 1: 5 parallel subagents</span><span class="arrow">→</span>
+      <span class="step">Parse 3 direct competitors</span><span class="arrow">→</span>
+      <span class="step">Phase 2: competitor fan-out</span><span class="arrow">→</span>
+      <span class="step">Synthesis + risk assessment</span><span class="arrow">→</span>
+      <span class="step">ZH/EN Markdown + PDF</span>
+    </div>
+    <div class="grid"><div class='card'><div class='tag'>corporate-profile</div><h4>Corporate Profile</h4><p>Legal entity, founding history, leadership, HQ, headcount, parent / subsidiaries</p></div><div class='card'><div class='tag'>financial-health</div><h4>Financial Health</h4><p>Funding rounds or market cap, latest revenue, profitability, notable financial events</p></div><div class='card'><div class='tag'>litigation-regulatory</div><h4>Litigation &amp; Regulatory</h4><p>Active / settled lawsuits, SEC filings, OFAC / sanctions screening, regulatory actions</p></div><div class='card'><div class='tag'>news-reputation</div><h4>News &amp; Reputation</h4><p>12–24 months of tier-1 press, controversies, leadership changes, sentiment trend</p></div><div class='card'><div class='tag'>competitive-landscape</div><h4>Competitive Landscape</h4><p>Exactly 3 direct competitors (same category &amp; segment) and target positioning</p></div></div>
+  </section>
+
+  <section>
+    <h2>2. Engineering &amp; Reliability</h2>
+    <table class="eng"><tr><th>Orchestration</th><td>DeepAgents orchestrator dispatches all 5 Phase-1 subagents in parallel, parses 3 direct competitors, then fans out Phase-2 <code>competitor-analysis</code> subagents.</td></tr><tr><th>Search backend</th><td>Tavily search by default (<code>SEARCH_PROVIDER=auto</code>), with automatic fallback to Parallel Task API when no Tavily key is configured.</td></tr><tr><th>Timeout guardrails</th><td>240s default per LLM call and per research task; a timed-out branch is recorded as a confidence limitation and the run continues.</td></tr><tr><th>Long-running jobs</th><td>Runs execute in a background thread; the Gradio UI polls <code>run.log</code> / <code>status.json</code> every ~5s with an estimated progress bar, avoiding Spaces request disconnects.</td></tr><tr><th>Sandboxed file writes</th><td>Agent virtual paths (e.g. <code>/final-report.md</code>) are mapped via <code>FilesystemBackend</code> to <code>reports/&lt;run-id&gt;/</code>, never the system root.</td></tr><tr><th>Bilingual output</th><td>Chinese report synthesized by DeepSeek, translated to English, and rendered to ZH/EN PDFs with WeasyPrint + Noto CJK fonts.</td></tr><tr><th>History</th><td>Each successful run is indexed in <code>reports/history.json</code> (latest 100 runs) with downloadable PDFs and Markdown workpapers.</td></tr></table>
+  </section>
+
+  <section>
+    <h2>3. Tech Stack</h2>
+    <div><span class='pill'>Python</span><span class='pill'>DeepAgents 0.6.1</span><span class='pill'>LangChain</span><span class='pill'>DeepSeek (OpenAI-compatible API)</span><span class='pill'>Tavily</span><span class='pill'>Parallel</span><span class='pill'>Gradio 6.14</span><span class='pill'>WeasyPrint 66</span><span class='pill'>Hugging Face Spaces</span></div>
+  </section>
+
+  <section>
+    <h2>4. Run Locally</h2>
+<pre><code>pip install -r requirements.txt
+export DEEPSEEK_API_KEY="..."
+export TAVILY_API_KEY="..."      # or PARALLEL_API_KEY as fallback
+python app.py                    # open the local Gradio URL</code></pre>
+    <p style="color:var(--muted);font-size:.9rem">API keys are read from environment variables / Hugging Face Space Secrets only; no keys are stored in this repository.</p>
+  </section>
+
+  <section id="example">
+    <h2>5. Example Output — Figma, Inc. (May 2026)</h2>
+    <div class="note">This sample was generated in May 2026. It is AI-generated research output shown to demonstrate report structure, sourcing and confidence notes — it is <strong>not</strong> investment advice, and figures should be checked against primary filings before use.</div>
+    <details style="margin-top:1rem" open>
+      <summary>Show full report</summary>
+      <div class="report"><h1>Figma, Inc. — Due Diligence Report</h1>
+<h2>Executive Summary</h2>
+<p>Figma, Inc. is the dominant force in collaborative UI/UX design software, commanding an 82.3% market share and generating $1.056 billion in FY 2025 revenue (+41% YoY). The company completed a landmark IPO in July 2025 (NYSE: FIG), raising $1.2 billion at a ~$19.3 billion valuation, with shares surging 250% on debut. Figma is non-GAAP profitable, cash-flow positive, and holds $1.7 billion in cash — positioning it for sustained growth. Its primary risks are a pending AI training data class action and the long-term challenge of defending its market position against well-funded, strategically differentiated competitors. Overall, Figma presents a strong financial and competitive profile with moderate litigation exposure.</p>
+<hr />
+<h2>Corporate Profile</h2>
+<p>Figma, Inc. is a publicly traded collaborative design platform company headquartered in San Francisco, California. Founded in 2012 by Dylan Field (CEO) and Evan Wallace, Figma pioneered browser-based, real-time collaborative interface design and has evolved into an AI-powered platform spanning design, prototyping, and developer handoff.</p>
+<p><strong>Key Facts:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Legal Name</strong></td>
+<td>Figma, Inc.</td>
+</tr>
+<tr>
+<td><strong>Ticker</strong></td>
+<td>FIG (NYSE, Class A)</td>
+</tr>
+<tr>
+<td><strong>IPO Date</strong></td>
+<td>July 31, 2025</td>
+</tr>
+<tr>
+<td><strong>IPO Valuation</strong></td>
+<td>~$19.3 billion</td>
+</tr>
+<tr>
+<td><strong>Headquarters</strong></td>
+<td>760 Market Street, Floor 10, San Francisco, CA 94102</td>
+</tr>
+<tr>
+<td><strong>Employees</strong></td>
+<td>~2,900 (2026 estimate; 1,886 at IPO filing)</td>
+</tr>
+<tr>
+<td><strong>Global Offices</strong></td>
+<td>12 locations: SF, NYC, Seattle, London, Paris, Berlin, Tokyo, Singapore, Bengaluru, Sydney, São Paulo, Tel Aviv</td>
+</tr>
+<tr>
+<td><strong>Parent Company</strong></td>
+<td>None — independent, standalone entity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Leadership Team:</strong> Dylan Field (CEO &amp; Chairman), Praveer Melwani (CFO), Kris Rasmussen (CTO), Yuhki Yamashita (CPO), Loredana Crisan (CDO), Brendan Mulligan (General Counsel), and seven other C-suite executives. No leadership turnover has been reported in the past 24 months.</p>
+<p><strong>Historical Note:</strong> Adobe's proposed $20 billion acquisition of Figma was terminated in December 2023 following opposition from the UK CMA and European Commission. Figma subsequently pursued an independent path, culminating in its successful 2025 IPO.</p>
+<hr />
+<h2>Financial Overview</h2>
+<p>Figma is in a strong financial position with high revenue growth, non-GAAP profitability, and strong cash reserves.</p>
+<h3>Funding History</h3>
+<p>Figma raised <strong>$749 million</strong> across 7 private funding rounds before its IPO:</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Date</th>
+<th>Amount</th>
+<th>Lead Investors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seed</td>
+<td>Jun 2013</td>
+<td>$3.8M</td>
+<td>Index Ventures</td>
+</tr>
+<tr>
+<td>Series B</td>
+<td>Feb 2018</td>
+<td>$25M</td>
+<td>Kleiner Perkins</td>
+</tr>
+<tr>
+<td>Series C</td>
+<td>Feb 2019</td>
+<td>$40M</td>
+<td>Sequoia Capital</td>
+</tr>
+<tr>
+<td>Series D</td>
+<td>Apr 2020</td>
+<td>$50M</td>
+<td>Andreessen Horowitz</td>
+</tr>
+<tr>
+<td>Series E</td>
+<td>Jun 2021</td>
+<td>$200M</td>
+<td>Durable Capital Partners</td>
+</tr>
+<tr>
+<td>Series F</td>
+<td>May 2024</td>
+<td>$416M</td>
+<td>IVP, Wejchert Capital</td>
+</tr>
+</tbody>
+</table>
+<p>The Series F round set a <strong>$12.5 billion</strong> post-money valuation, later reaffirmed by secondary investors (Coatue, Alkeon, General Catalyst) in July 2024.</p>
+<h3>Revenue &amp; Profitability</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>FY 2024</th>
+<th>FY 2025</th>
+<th>FY 2026 Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Revenue</strong></td>
+<td>$749M</td>
+<td>$1.056B (+41%)</td>
+<td>$1.366–$1.374B (~30%)</td>
+</tr>
+<tr>
+<td><strong>Non-GAAP Operating Income</strong></td>
+<td>—</td>
+<td>$129.5M (12% margin)</td>
+<td>$100–$110M</td>
+</tr>
+<tr>
+<td><strong>Non-GAAP Net Income</strong></td>
+<td>—</td>
+<td>$166.8M</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Operating Cash Flow</strong></td>
+<td>—</td>
+<td>$250.7M (24% margin)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Adjusted Free Cash Flow</strong></td>
+<td>—</td>
+<td>$242.7M (23% margin)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GAAP Note:</strong> Figma reported a GAAP operating loss of $(1.3) billion in FY 2025, driven almost entirely by a one-time $975.7 million stock-based compensation charge triggered by the IPO. This is a non-recurring artifact and does not reflect operational weakness.</p>
+<h3>Cash &amp; Balance Sheet</h3>
+<ul>
+<li><strong>Cash &amp; equivalents:</strong> ~$1.7 billion as of December 31, 2025</li>
+<li><strong>Enterprise traction:</strong> 67 customers spending $1M+ annually (up 68% YoY)</li>
+<li><strong>M&amp;A:</strong> Acquired Weavy Inc. in 2025, launched as "Figma Weave" (AI-native creation product); ~$24.5M disclosed acquisition payment</li>
+</ul>
+<h3>Assessment</h3>
+<p>Figma is well-capitalized, growing at ~30–40% annually, non-GAAP profitable, and generating strong free cash flow. The balance sheet supports continued investment in AI, product expansion, and potential M&amp;A.</p>
+<hr />
+<h2>Litigation &amp; Regulatory Risk</h2>
+<p>Figma's litigation and regulatory risk profile is <strong>moderate</strong>, with one active class action as the primary live exposure.</p>
+<h3>Active Matters</h3>
+<ol>
+<li>
+<p><strong>AI Training Data Class Action (Filed Dec 2025 — Active)</strong>
+   - Proposed class action in California federal court alleging Figma improperly used customer designs and proprietary data to train generative AI models without adequate consent. Plaintiffs claim users were "unknowingly opted in" to AI training, inflating Figma's valuation ahead of its IPO.
+   - Figma denies the allegations, stating it does not use customer data without proper authorization and takes steps to de-identify data used with consent.
+   - <strong>Risk:</strong> Potential damages and reputational harm; heightened given regulatory scrutiny of AI data practices.</p>
+</li>
+<li>
+<p><strong>Securities Investigation (Mar 2026 — Pre-Complaint)</strong>
+   - Lowey Dannenberg, P.C. announced an investigation into potential federal securities law violations. No formal complaint has been filed.</p>
+</li>
+</ol>
+<h3>Settled Matters</h3>
+<ul>
+<li><strong>Figma v. Motiff (Settled July 2025):</strong> Global IP settlement in Figma's favor. Motiff agreed to cease worldwide sales of its editor tool (except limited China continuation), not to sell derivative products, and to reimburse Figma's legal costs. This eliminated a competitive IP threat.</li>
+</ul>
+<h3>Regulatory History</h3>
+<ul>
+<li><strong>Adobe Merger Review (2023–2024):</strong> UK CMA and European Commission raised competition concerns; Adobe and Figma abandoned the merger in December 2023. No ongoing obligations.</li>
+<li><strong>No FTC, DOJ, EU, or other foreign regulator actions</strong> identified for 2024–2026.</li>
+<li><strong>Sanctions screening:</strong> Clean — no OFAC SDN listings for Figma or its executives.</li>
+</ul>
+<h3>SEC Filings</h3>
+<ul>
+<li><strong>10-K (FY 2025):</strong> States Figma is "not presently a party to any legal proceedings that, if determined adversely to us, would individually or taken together have a material adverse effect" on its business. No material legal liabilities recorded.</li>
+<li><strong>Risk factors disclosed:</strong> AI-related reputational/legal risk, privacy/security, export controls and sanctions compliance.</li>
+</ul>
+<hr />
+<h2>News &amp; Reputation</h2>
+<p>Figma's reputation is <strong>strong and trending upward</strong>, with a net positive sentiment trajectory from mid-2024 through early 2026.</p>
+<h3>Positive Highlights</h3>
+<ul>
+<li><strong>Config 2025 (May 2025):</strong> Largest product launch in company history — four new products (Figma Make, Figma Sites, Figma Draw, Figma Buzz), enhanced AI features, and Grid for responsive layouts. 8,500 attendees in San Francisco.</li>
+<li><strong>IPO (July 2025):</strong> Blockbuster debut — shares priced at $33, surged 250% to close at $115.50, valuing the company above $20 billion. Widely covered as a redemption story after the Adobe deal collapse.</li>
+<li><strong>Google Gemini Partnership (Oct 2025):</strong> Integration of Gemini 2.5 Flash, Gemini 2.0, and Imagen 4 into Figma's platform, promising 50% latency reduction for AI image generation across 13 million monthly active users.</li>
+<li><strong>Config 2024 (June 2024):</strong> Unveiled UI3 redesign, Figma Slides, AI features, and Dev Mode improvements.</li>
+</ul>
+<h3>Negative / Controversy</h3>
+<ul>
+<li><strong>"Make Designs" AI Controversy (July 2024):</strong> Figma's AI feature generated designs resembling Apple's Weather app. CEO Dylan Field took responsibility; CTO clarified the feature used off-the-shelf models, not user-trained data. The feature was temporarily disabled and reviewed. <strong>Impact:</strong> Brief negative PR, resolved within days, no lasting reputational damage.</li>
+</ul>
+<h3>Leadership Stability</h3>
+<p>No executive departures, scandals, or leadership crises reported. CEO Dylan Field, CTO Kris Rasmussen, and the broader C-suite have remained intact throughout the period.</p>
+<h3>Key Press Coverage</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Outlet</th>
+<th>Headline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jul 2024</td>
+<td>The Verge</td>
+<td>"Figma pulls AI tool after criticism that it ripped off Apple's design"</td>
+</tr>
+<tr>
+<td>May 2025</td>
+<td>Figma Blog</td>
+<td>"Config 2025 launches deepen Figma's design capabilities..."</td>
+</tr>
+<tr>
+<td>Jul 2025</td>
+<td>Reuters</td>
+<td>"Figma targets $18.8 billion valuation in US IPO..."</td>
+</tr>
+<tr>
+<td>Jul 2025</td>
+<td>Bloomberg</td>
+<td>"Software Maker Figma Surges 250% in Debut After $1.2 Billion IPO"</td>
+</tr>
+<tr>
+<td>Oct 2025</td>
+<td>TechCrunch</td>
+<td>"Figma partners with Google to add Gemini AI to its design platform"</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Competitive Landscape</h2>
+<h3>Overview</h3>
+<p>Figma dominates the collaborative UI/UX design tools market with an <strong>82.3% market share</strong> — a 46:1 usage ratio over its nearest legacy competitor, Sketch. This represents the largest consolidation in modern design tool history. Adobe XD, once a credible threat, entered maintenance mode in June 2023 and is no longer a viable competitor.</p>
+<p>Figma's core offering is a browser-based, real-time collaborative vector design and prototyping platform. Its competitive moat rests on three pillars: (1) network effects from its massive user base and community ecosystem, (2) deep enterprise penetration with 67 customers spending $1M+ annually, and (3) an accelerating AI product roadmap backed by partnerships with Google.</p>
+<h3>Competitor Deep Dives</h3>
+<h4>Sketch B.V. — Legacy Challenger</h4>
+<p>Sketch, headquartered in Eindhoven, Netherlands, was once the category-defining design tool but has been decisively displaced by Figma. It is a private, customer-funded company (~51–200 employees) with estimated annual revenue of ~$28.8M.</p>
+<p><strong>Positioning:</strong> Sketch remains a macOS-native, offline-first vector design tool with optional real-time collaboration. It has pursued a differentiated strategy focused on privacy, security, and macOS performance rather than attempting to match Figma's cross-platform, always-online model.</p>
+<p><strong>Key Strengths vs. Figma:</strong>
+- macOS-native performance and OS integration
+- Offline-first workflow with full functionality without internet
+- Enterprise security posture: Private Cloud with BYOK encryption, local MCP server for privacy-preserving AI
+- Free developer handoff (no paid seat required for developers)
+- Independent, customer-funded roadmap — not beholden to public-market pressures</p>
+<p><strong>Key Weaknesses vs. Figma:</strong>
+- macOS-only editor excludes Windows/Linux users
+- Smaller collaboration footprint; real-time co-editing is less mature
+- Ecosystem and mindshare gap: Figma's community, plugin marketplace, and network effects are vastly larger
+- Web app is view-only (no browser-based editing)
+- Slower enterprise adoption despite security strengths</p>
+<p><strong>Recent Momentum:</strong> Sketch shipped four major releases in 2025–2026 (Athens, Barcelona, Copenhagen, Dublin), introducing Stacks (auto-layout), Glass effects for Apple's design language, a full macOS Tahoe redesign, and a local MCP server for AI integration. These updates demonstrate continued product investment but are unlikely to close the market-share gap.</p>
+<p><strong>Threat Level:</strong> Low. Sketch retains a small, loyal macOS base but is not a growth threat to Figma's core market.</p>
+<hr />
+<h4>Penpot (Kaleidos Open Source S.L.) — Niche Challenger</h4>
+<p>Penpot, based in Madrid, Spain, is the leading open-source alternative to Figma. Developed by Kaleidos Open Source (~11–50 employees), Penpot has raised $20M in total funding (Series A: $8M, Series B: $12M) and reports 250,000+ users with 20,000+ GitHub stars.</p>
+<p><strong>Positioning:</strong> Penpot is a web-based, open-source (AGPL) design and prototyping platform that competes on data sovereignty, predictable pricing, and developer-aligned workflows. Its "Open Nitrate" monetization model keeps the core product free while charging for governance features (Enterprise Cloud at $950/month flat, Private Server at $50,000/year).</p>
+<p><strong>Key Strengths vs. Figma:</strong>
+- No vendor lock-in: open-source license + self-hosting
+- CSS-native responsive layout (CSS Grid + Flexbox) — industry first for design tools
+- Built-in W3C-compliant Design Tokens deeply integrated into the data model
+- Transparent, capped pricing — often cheaper than Figma Enterprise at scale
+- Data sovereignty for regulated industries and EU/GDPR-conscious organizations</p>
+<p><strong>Key Weaknesses vs. Figma:</strong>
+- Far smaller ecosystem: fewer plugins, integrations, and community resources
+- Slower feature velocity with a team of ~11–50 vs. Figma's ~2,900
+- Performance and UX polish lag behind Figma's mature product
+- Limited enterprise controls (SSO, access management) only now being addressed
+- Lacks brand recognition among mainstream designers
+- No FigJam equivalent for whiteboarding/collaboration</p>
+<p><strong>Threat Level:</strong> Low-to-Moderate. Penpot is the most credible open-source challenger and is growing in engineering-driven, privacy-conscious, and public-sector organizations. However, it is unlikely to displace Figma in design-first organizations in the near term.</p>
+<hr />
+<h4>Framer B.V. — Adjacent Challenger</h4>
+<p>Framer, headquartered in Amsterdam, Netherlands, is a well-funded private company (~700–730 employees) that has raised ~$160M+ in total funding, most recently a $100M Series D in August 2025 at a $2B valuation. It is targeting ~$100M ARR in 2026.</p>
+<p><strong>Positioning:</strong> Framer is an AI-driven, no-code website builder that spans design → publish → host in one platform, with integrated CMS, SEO, analytics, A/B testing, and localization. It explicitly markets a "Figma to HTML" workflow, positioning itself as the bridge between Figma design files and live production websites. Framer competes in the <em>design-to-publish</em> space (overlapping with Webflow, Squarespace, Wix), while Figma owns the <em>design-to-handoff</em> space.</p>
+<p><strong>Key Strengths vs. Figma:</strong>
+- End-to-end delivery: design → publish → host in one platform, eliminating engineering handoff
+- Integrated business tooling: native CMS, SEO, analytics, A/B testing, localization
+- Aggressive product velocity: 100+ updates in 2025
+- Strong startup traction: 40% of the most recent Y Combinator batch uses Framer
+- AI-first posture with heavy investment in AI-assisted site generation</p>
+<p><strong>Key Weaknesses vs. Figma:</strong>
+- Smaller design ecosystem and mindshare among professional designers
+- Limited design-system depth: weaker at design tokens, component libraries, cross-team governance
+- Platform lock-in: Framer sites are hosted on Framer's infrastructure
+- Prototyping ceiling: Figma's advanced prototyping (conditional logic, variables) is more mature
+- Still building enterprise credibility beyond marketing-site use cases</p>
+<p><strong>Threat Level:</strong> Moderate. Framer is the most dynamic challenger — fastest-growing among independents and the #1 "most anticipated" tool for 2025. Its $2B valuation and trajectory toward $100M ARR signal strong momentum. However, it competes at the edge of Figma's territory (design-to-publish vs. design-to-handoff) rather than head-to-head on core product design workflows.</p>
+<hr />
+<h3>Competitive Dynamics Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Competitor</th>
+<th>Category Overlap</th>
+<th>Customer Segment</th>
+<th>Figma's Position</th>
+<th>Threat Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sketch B.V.</td>
+<td>Full (vector design + prototyping)</td>
+<td>Product/UX designers</td>
+<td>Leader vs. Legacy Challenger</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Penpot</td>
+<td>Full (vector design + prototyping)</td>
+<td>Product/UX designers (OSS-focused)</td>
+<td>Leader vs. Niche Challenger</td>
+<td>Low-to-Moderate</td>
+</tr>
+<tr>
+<td>Framer B.V.</td>
+<td>Partial (design canvas + prototyping)</td>
+<td>Designers + web publishers</td>
+<td>Leader vs. Adjacent Challenger</td>
+<td>Moderate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Risk Assessment</h2>
+<h3>Strengths</h3>
+<ol>
+<li><strong>Dominant market position:</strong> 82.3% market share with massive network effects and ecosystem depth</li>
+<li><strong>Strong financial profile:</strong> $1.056B revenue growing at 41%, non-GAAP profitable, $1.7B cash reserves</li>
+<li><strong>Product velocity:</strong> Two consecutive Config conferences delivered major platform expansions; four new products launched in 2025</li>
+<li><strong>AI positioning:</strong> Google Gemini partnership and Figma Weave acquisition signal serious AI investment</li>
+<li><strong>Leadership stability:</strong> No executive turnover, scandals, or governance concerns</li>
+<li><strong>Enterprise traction:</strong> 67 customers at $1M+ ARR, growing 68% YoY</li>
+</ol>
+<h3>Risks</h3>
+<ol>
+<li><strong>AI training data class action (Active):</strong> The December 2025 class action alleging improper use of customer data for AI training is the most significant live legal exposure. An adverse outcome could result in damages, injunctive relief, and reputational harm — particularly damaging given Figma's AI-centric product strategy.</li>
+<li><strong>Securities investigation (Pre-complaint):</strong> Lowey Dannenberg's announced investigation could lead to a formal complaint, though no details are public.</li>
+<li><strong>Competitive erosion at the edges:</strong> Framer's design-to-publish model and Penpot's open-source/data-sovereignty pitch address segments Figma does not fully serve. While neither is an existential threat, they could erode Figma's addressable market at the margins.</li>
+<li><strong>AI regulatory risk:</strong> Figma's 10-K acknowledges AI-related reputational, legal, and regulatory risks. The evolving regulatory landscape for AI training data practices could impose new compliance burdens.</li>
+<li><strong>Growth deceleration:</strong> FY 2026 guidance implies ~30% revenue growth, down from 41% in FY 2025. While still strong, the deceleration trajectory bears monitoring.</li>
+<li><strong>Platform dependency:</strong> Figma's browser-first, always-online model creates dependency on internet connectivity and cloud infrastructure — a vulnerability that offline-capable competitors (Sketch) and self-hosted alternatives (Penpot) exploit.</li>
+</ol>
+<h3>Contradictions &amp; Low-Confidence Findings</h3>
+<ul>
+<li><strong>Sketch funding:</strong> Tracxn notes a $20M Series A from Benchmark historically, but Sketch's own communications emphasize customer funding and independence. The discrepancy may reflect an early round that Sketch no longer highlights.</li>
+<li><strong>Framer total funding:</strong> Estimates range from $160M (Crunchbase) to $313M (PitchBook, including secondary). The lower figure is more conservative and likely reflects primary funding only.</li>
+<li><strong>Figma employee count:</strong> The ~2,900 figure is a 2026 estimate; the last confirmed number was 1,886 at IPO filing. Growth post-IPO is inferred from hiring trends.</li>
+<li><strong>Penpot user metrics:</strong> The 250,000-user figure dates to February 2023; current user counts are not publicly disclosed.</li>
+</ul>
+<hr />
+<h2>Citations &amp; Confidence Notes</h2>
+<p><strong>Sources by Workpaper:</strong>
+- <strong>Corporate Profile:</strong> Figma S-1 filing (July 2025), Figma 10-K (FY 2025), LinkedIn, Crunchbase, company website
+- <strong>Financial Health:</strong> Figma S-1, 10-K, Q3 2025 8-K earnings release, FY 2026 guidance, Crunchbase, PitchBook
+- <strong>Litigation &amp; Regulatory:</strong> PACER (California federal court docket), Lowey Dannenberg press release, Figma v. Motiff settlement filings, Figma 10-K, OFAC SDN database, UK CMA merger review records
+- <strong>News &amp; Reputation:</strong> The Verge, TechCrunch, Bloomberg, Reuters, WSJ, Fortune, Figma Blog, X/Twitter (Dylan Field)
+- <strong>Competitive Landscape:</strong> UX Tools Design Tools Survey 2024–2025, Crunchbase, G2, company websites
+- <strong>Competitor Profiles:</strong> Company websites (Sketch, Penpot, Framer), Crunchbase, PitchBook, LinkedIn, Tracxn, GetLatka, RocketReach, UX Tools Survey</p>
+<p><strong>Confidence Levels:</strong>
+- <strong>High:</strong> Financial data (SEC filings), IPO details, leadership roster, market share data, litigation docket, press coverage
+- <strong>Medium:</strong> Employee headcount estimates, competitor revenue estimates (third-party), funding round details for private competitors
+- <strong>Low:</strong> Penpot current user count (stale data), Framer total funding (conflicting sources), Sketch historical funding (conflicting narratives)</p>
+<p><em>Report compiled from 8 workpapers. Analysis date: early 2026. All financial figures in USD unless otherwise noted.</em></p></div>
+    </details>
+  </section>
+</main>
+<footer><a href="https://coderplayer66.github.io/hk-web3-portfolio/">Portfolio</a> · <a href="https://github.com/Coderplayer66/due-diligence-agent">Source</a></footer>
+</body>
+</html>
