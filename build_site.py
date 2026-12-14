@@ -20,7 +20,6 @@ HF_SPACE_URL = "https://huggingface.co/spaces/KentXU8/Due_diligence_agent"
 REPO_URL = "https://github.com/Coderplayer66/due-diligence-agent"
 PORTFOLIO_URL = "https://coderplayer66.github.io/hk-web3-portfolio/"
 VISION_QC_URL = "https://coderplayer66.github.io/industrial-vision-qc/"
-TICKET_AGENT_URL = "https://github.com/Coderplayer66/ticket-agent"
 
 PHASE1 = [
     ("01 · corporate-profile", "Corporate Profile", "Legal entity, founding history, executive team, HQ, headcount, and subsidiaries."),
@@ -284,7 +283,6 @@ def main() -> None:
       <a class="nav-pill" href="{PORTFOLIO_URL}">Web3 &amp; RWA Hub</a>
       <a class="nav-pill current" href="#">Due Diligence Agent</a>
       <a class="nav-pill" href="{VISION_QC_URL}">Industrial Vision QC</a>
-      <a class="nav-pill" href="{TICKET_AGENT_URL}" target="_blank">Ticket Agent</a>
       <a class="nav-cta" href="{REPO_URL}" target="_blank">GitHub Repo ↗</a>
     </div>
   </div>
@@ -397,7 +395,7 @@ python -m unittest discover -s tests -v</code></pre>
     </div>
   </section>
 
-  <footer><a href="{PORTFOLIO_URL}">Web3 &amp; RWA Hub</a> · <a href="{VISION_QC_URL}">Industrial Vision QC</a> · <a href="{TICKET_AGENT_URL}" target="_blank">Ticket Agent</a> · <a href="{REPO_URL}" target="_blank">GitHub Source</a></footer>
+  <footer><a href="{PORTFOLIO_URL}">Web3 &amp; RWA Hub</a> · <a href="{VISION_QC_URL}">Industrial Vision QC</a> · <a href="{REPO_URL}" target="_blank">GitHub Source</a></footer>
 </div>
 
 <script>
